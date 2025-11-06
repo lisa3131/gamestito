@@ -1,0 +1,478 @@
+/* Estilo base */
+body {
+    color: #000;
+    margin: 0;
+    font-family: sans-serif;
+}
+#page {
+    display: flex;
+    flex-direction: column;
+}
+/* Header fixo */
+#page header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center; 
+}
+#page header .row {
+    position: relative; /* para posicionamento absoluto da logo */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    color: #fff;
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    height: 200px; /* altura do maior bloco (logo) */
+}
+/* Menu */
+#page header .row .nav {
+    width: 120px;
+    height: 120px;
+    background: #444;
+    margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* para não encolher */
+}
+/* Menu hamburger */
+.hamburger{
+    z-index: 1005;
+    cursor: pointer;
+    width: 90px;
+    height: 90px;
+    justify-content: space-between;
+    flex-direction: column;
+    transition: 0.3s;
+}
+.hamburger span{
+    height: 9px;
+    width: 90%;
+    margin: 10px 0px;
+    border-radius: 10px;
+    transition: 0.3s;
+    background: #fff;
+}
+/* Quando o menu está abetto, transformar o ícone do hambúrger em um "X" */
+.hamburger.open span:nth-child(1){
+    transform: rotate(45deg);
+    position: relative;
+    top: 25%;
+    left: 0;
+}
+.hamburger.open span:nth-child(2){
+    opacity: 0;
+}
+.hamburger.open span:nth-child(3){
+    transform: rotate(-45deg);
+    position: relative;
+    top: -25%;
+    left: 0;
+}
+/* Menu Lateral */
+nav.side-menu{
+    position: fixed;
+    top: 0;
+    left: -50%;
+    height: 100vh;
+    background: #111;
+    color: #fff;
+    padding: 60px 20px;
+    transition: left 0.4s ease;
+    z-index: 1002;
+}
+nav.side-menu.active{
+    left: 0;
+}
+nav.side-menu ul{
+    list-style: none;
+    margin-top: 130px;
+}
+nav.side-menu ul li{
+    margin: 20px 0;
+    font-size: 20px;
+}
+nav.side-menu ul li a{
+    text-decoration: none;
+    color: #fff;
+}
+nav.side-menu ul li a:hover{color:#0f0}
+.overlay{
+    position: fixed;
+    top:0;
+    left: 0;
+    width: 0;
+    height: 100vh;
+    /* preto com 60% de transparencia */
+    background: rgba(0,0,0,0.4);
+    transition: width 0.4s ease;
+    z-index: 1001;
+}
+.overlay.active{width: 100%;}
+
+
+/* Pesquisa/Usuario */
+/* Caixa de pesquisa */
+.search-user {
+    width: 350px;
+    height: 50px;
+    background: #fff;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+ 
+.search-user .search-box {
+    border: none;
+    outline: none;
+    flex: 1;
+    height: 70%;
+    border-radius: 25px;
+    padding: 0 15px;
+    font-size: 16px;
+}
+ 
+.search-user .search-btn {
+    background: #218838;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+ 
+.search-user .search-btn:hover {
+    background: #72cc87;
+}
+/* Logo centralizado absoluto */
+#page header .row .brand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200px;
+    height: 200px;
+    background: rgba(0,255,255,0.3);
+    margin: 0; /* remove margem para posicionamento absoluto */
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+/* Main com padding-top para compensar header fixo */
+#page main {
+    width: 100%;
+    background: #ddd;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding-top: 220px; /* altura do header + espaçamento */
+}
+#page main .row {
+    background: #fff;
+    width: 100%;
+    margin: 20px auto;
+}
+/* formatação dos botões anterior e proximo */
+#prevBnt, #nextBnt{
+    position: absolute; 
+    top: 50%; /*posicionar verticalmente no meio da tela*/
+    transform: translateY(-50%); /*Ajustar a posição para centralizar exatamente no meio */
+    font-size: 1.2rem;
+    background: #218838;
+    border-color: #1e7e34;
+    padding: 15px 25px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    z-index: 10;
+    color: #fff;
+}
+/* ajustar o botao anterior */
+#prevBnt{ left: 20px;}
+/* ajustar o botao proximo */
+#nextBnt{ right: 20px;}
+
+#page main .banner {
+    height: 620px;
+    left: 0;
+    top: 0;
+    position: relative;
+    margin-top: -220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 0px 20px;
+    box-sizing: border-box;
+    color: #fff;
+
+    width: 100%;
+    height: 100vh;/*ajusta 100% da tela */
+    background-size: cover;
+    background-position: center;
+    /* transição da imagem para uma troca suave */
+    transition: backgroud-image 0.5s ease-in-out;
+}
+.banner-img.active {display: block;}
+/* para garantir que a div do banner com as imgs de fundo seja ajustada */
+#page main .banner .banner-images{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: backgraund-image 0.5s ease-in-out;
+}
+
+#page main .banner .banner-content{
+    background: rgba(0,0,0,0.5);
+    padding: 20px 40px;
+    border-radius: 10px;
+
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: #fff;
+    max-width: 80%;
+}
+#page main .banner .banner-content>h1{
+    margin: 0 0 10px;
+    font-size: 2.5rem;
+}
+#page main .banner .banner-content>p{
+    margin: 0 0 20px;
+    font-size: 1.2rem;
+}
+#page main .banner .banner-content>button{
+    font-size: 1rem;
+    background: #218838;
+    border-color: #1e7e34;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+#page main .banner .banner-content>button:hover{
+    background: #72cc87;
+    border-color: #1e7e34;
+}
+
+/* Cards */
+#cards {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;   /* mantém os 5 cards na mesma linha */
+    padding: 30px;
+    gap: 40px;           /* espaço entre os cards */
+       
+}
+ 
+/* Card base */
+#cards .card {
+    flex: 1;
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;  /* texto desce */
+    justify-content: center;
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 40px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+ 
+ 
+.card1 {
+    background-image: url('../img/card01.png');
+}
+.card2 {
+    background-image: url('../img/card02.png');
+}
+.card3 {
+    background-image: url('../img/card03.png');
+}
+.card4 {
+    background-image: url('../img/card04.png');
+}
+.card5 {
+    background-image: url('../img/card05.png');
+}
+ 
+#cards .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+
+
+
+/* Cards-row */
+#cards-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;   /* mantém os 5 cards na mesma linha */
+    padding: 30px;
+    gap: 40px;           /* espaço entre os cards */
+       
+}
+ 
+/* Card base */
+#cards-row .card {
+    flex: 1;
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;  /* texto desce */
+    justify-content: center;
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 40px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+ 
+.card6 {
+    background-image: url('../img/card06.png');
+}
+.card7 {
+    background-image: url('../img/card07.png');
+}
+.card8 {
+    background-image: url('../img/card08.png');
+}
+#cards-row .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+
+
+
+/* Cards-row1 */
+#cards-row1 {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;   /* mantém os 5 cards na mesma linha */
+    padding: 30px;
+    gap: 40px;           /* espaço entre os cards */
+       
+}
+ 
+/* Card base */
+#cards-row1 .card {
+    flex: 1;
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;  /* texto desce */
+    justify-content: center;
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 40px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+ 
+ 
+.card9 {
+    background-image: url('../img/card09.png');
+}
+.card10 {
+    background-image: url('../img/card10.png');
+}
+.card11 {
+    background-image: url('../img/card11.png');
+}
+.card12 {
+    background-image: url('../img/card12.png');
+}
+.card13 {
+    background-image: url('../img/card13.png');
+}
+ 
+#cards-row1 .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+
+
+
+#page main .banner01 {
+    height: 320px;
+    left: 0;
+    top: 0;
+    position: relative;
+    margin-top: 40px; /* afastamento normal dos cards */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 100px 20px;
+    box-sizing: border-box;
+    background: url('../img/banner01.jpg') no-repeat center center/cover;
+    color: #fff;
+}
+
+
+/* Banner extra depois dos cards */
+#page main .extra-banner {
+    height: 400px;
+    margin: 40px 0;
+    background: url('../img/bannerF1.jpg') no-repeat center center/cover;
+}
+
+/* Footer */
+#page footer {
+    background: #333;
+    display: flex;
+   justify-content: center;
+}
+#page footer .row {
+    background: #666;
+    color: #fff;
+    text-align: center;
+    width: 100%;
+    margin: 0 auto;
+}
+/* Responsivo: telas acima de 1200px */
+@media (min-width: 1201px) {
+    #page main .row {
+        min-height: 100px;
+        max-width: 1250px;
+    }
+    #page main .banner {
+       max-width: 100%; 
+    }
+    #page footer .row {
+        min-height: 200px;
+        max-width: 1250px;
+    }
+}
+
+
